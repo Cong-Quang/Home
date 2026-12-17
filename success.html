@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Xác thực thành công - smarthome TCP</title>
-  <link rel="icon" type="image/x-icon" href="data/ico/transactions.svg">
+  <title>Xác Thực Hoàn Tất - Tàng Kinh Các</title>
+  <link rel="icon" type="image/svg+xml" href="data/ico/transactions.svg">
   <style>
     * {
       box-sizing: border-box;
@@ -19,18 +19,19 @@
     }
 
     body {
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      color: #fff;
+      font-family: 'Palatino Linotype', 'Book Antiqua', Georgia, 'Times New Roman', serif;
+      color: #f5ebd6;
+      background-color: #0b0a09;
       perspective: 1200px;
     }
 
-    #fireworks {
+    #spirit-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       z-index: 0;
-      background: radial-gradient(ellipse at bottom, #0a0f2c 0%, #020617 100%);
+      background: radial-gradient(ellipse at bottom, #1e1914 0%, #090807 75%, #030302 100%);
     }
 
     .scene {
@@ -45,97 +46,143 @@
     }
 
     .card {
+      position: relative;
       width: 100%;
-      max-width: 520px;
-      background: rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 24px;
-      padding: 44px 32px;
+      max-width: 540px;
+      background: rgba(24, 20, 16, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 12px;
+      padding: 46px 34px 36px;
       text-align: center;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-      transform: translateZ(40px) rotateX(2deg);
-      animation: float 6s ease-in-out infinite;
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.75),
+        inset 0 0 0 6px rgba(212, 175, 55, 0.08),
+        inset 0 0 40px rgba(212, 175, 55, 0.06);
+      transform: translateZ(36px) rotateX(1.5deg);
+      animation: float 7s ease-in-out infinite;
+    }
+
+    /* Họa tiết viền góc cổ điển */
+    .card::before,
+    .card::after {
+      content: '';
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-color: #d4af37;
+      border-style: solid;
+      pointer-events: none;
+    }
+
+    .card::before {
+      top: 12px;
+      left: 12px;
+      border-width: 2px 0 0 2px;
+    }
+
+    .card::after {
+      bottom: 12px;
+      right: 12px;
+      border-width: 0 2px 2px 0;
     }
 
     @keyframes float {
-
       0%,
       100% {
-        transform: translateZ(40px) rotateX(2deg) translateY(0);
+        transform: translateZ(36px) rotateX(1.5deg) translateY(0);
       }
-
       50% {
-        transform: translateZ(60px) rotateX(2deg) translateY(-10px);
+        transform: translateZ(52px) rotateX(1.5deg) translateY(-8px);
       }
     }
 
-    .icon {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 20px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #facc15, #f59e0b);
+    /* Ấn triện xác thực */
+    .seal {
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 22px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #c9a227, #8b6914);
+      border: 2px solid #f3d98b;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #fff;
-      box-shadow: 0 12px 30px rgba(250, 204, 21, 0.45);
-      transform: translateZ(30px);
-      animation: tickJump 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s 1 forwards;
+      color: #fff8e7;
+      box-shadow: 0 12px 32px rgba(212, 175, 55, 0.35);
+      transform: translateZ(28px);
+      animation: sealStamp 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.15s 1 forwards;
       transform-style: preserve-3d;
     }
 
-    .icon svg {
-      width: 48px;
-      height: 48px;
+    .seal svg {
+      width: 44px;
+      height: 44px;
     }
 
-    @keyframes tickJump {
+    @keyframes sealStamp {
       0% {
-        transform: translateZ(30px) translateY(0) rotateY(0deg) scale(1);
-        background: linear-gradient(135deg, #facc15, #f59e0b);
-        box-shadow: 0 12px 30px rgba(250, 204, 21, 0.45);
+        transform: translateZ(60px) scale(1.28) rotate(-8deg);
+        background: linear-gradient(135deg, #b91c1c, #7f1d1d);
+        border-color: #fca5a5;
+        box-shadow: 0 22px 44px rgba(185, 28, 28, 0.45);
       }
-
-      40% {
-        transform: translateZ(50px) translateY(-60px) rotateY(180deg) scale(1.1);
-        background: linear-gradient(135deg, #f97316, #ef4444);
-        box-shadow: 0 26px 44px rgba(239, 68, 68, 0.45);
+      55% {
+        transform: translateZ(28px) scale(0.96) rotate(2deg);
+        background: linear-gradient(135deg, #d4af37, #9a7418);
+        border-color: #fde68a;
+        box-shadow: 0 10px 26px rgba(212, 175, 55, 0.45);
       }
-
       100% {
-        transform: translateZ(30px) translateY(0) rotateY(360deg) scale(1);
-        background: linear-gradient(135deg, #22c55e, #0ea5e9);
-        box-shadow: 0 12px 30px rgba(34, 197, 94, 0.45);
+        transform: translateZ(28px) scale(1) rotate(0deg);
+        background: linear-gradient(135deg, #0f766e, #065f46);
+        border-color: #6ee7b7;
+        box-shadow: 0 12px 32px rgba(16, 185, 129, 0.4);
       }
+    }
+
+    .subtitle {
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #d4af37;
+      margin-bottom: 8px;
     }
 
     h1 {
-      margin: 0 0 12px;
-      font-size: 26px;
-      color: #fff;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+      margin: 0 0 14px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: #f8e7b9;
+      text-shadow: 0 2px 14px rgba(212, 175, 55, 0.35);
     }
 
     p {
       margin: 0 0 16px;
       font-size: 15px;
-      line-height: 1.6;
-      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.7;
+      color: rgba(245, 235, 214, 0.9);
+    }
+
+    .divider {
+      height: 1px;
+      width: 60%;
+      margin: 18px auto;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.55), transparent);
     }
 
     .status {
-      background: rgba(34, 197, 94, 0.18);
-      border: 1px solid rgba(34, 197, 94, 0.5);
-      color: #bbf7d0;
-      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(110, 231, 183, 0.4);
+      color: #a7f3d0;
+      border-radius: 8px;
       padding: 12px 16px;
       font-size: 14px;
       font-weight: 600;
       margin: 20px 0;
-      transform: translateZ(20px);
+      transform: translateZ(18px);
     }
 
     .btn-return {
@@ -145,86 +192,111 @@
       gap: 10px;
       width: 100%;
       max-width: 360px;
-      background: linear-gradient(135deg, #1e6bff 0%, #2563eb 100%);
-      color: #ffffff;
+      background: linear-gradient(135deg, #991b1b 0%, #7f1d1d 100%);
+      color: #fef3c7;
+      font-family: inherit;
       font-size: 15px;
       font-weight: 700;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 14px;
+      letter-spacing: 0.5px;
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      border-radius: 8px;
       padding: 14px 24px;
       cursor: pointer;
       text-decoration: none;
-      box-shadow: 0 12px 28px rgba(30, 107, 255, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      box-shadow: 0 12px 28px rgba(127, 29, 29, 0.45), inset 0 1px 0 rgba(254, 243, 199, 0.25);
       transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-      transform: translateZ(25px);
-      margin: 10px auto 16px;
+      transform: translateZ(24px);
+      margin: 8px auto 16px;
     }
 
     .btn-return:hover {
-      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-      transform: translateZ(35px) translateY(-2px);
-      box-shadow: 0 16px 36px rgba(30, 107, 255, 0.6);
+      background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+      border-color: #f3d98b;
+      transform: translateZ(34px) translateY(-2px);
+      box-shadow: 0 16px 36px rgba(185, 28, 28, 0.55);
     }
 
     .btn-return:active {
-      transform: translateZ(20px) translateY(1px);
+      transform: translateZ(18px) translateY(1px);
     }
 
     .btn-return svg {
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
       flex-shrink: 0;
     }
 
     .note {
       font-size: 13px;
-      color: rgba(255, 255, 255, 0.7);
-      margin-top: 16px;
+      color: rgba(245, 235, 214, 0.65);
+      font-style: italic;
+      margin-top: 14px;
     }
 
     .footer {
-      margin-top: 24px;
+      margin-top: 22px;
       font-size: 12px;
-      color: rgba(255, 255, 255, 0.6);
+      color: rgba(212, 175, 55, 0.65);
+      letter-spacing: 0.4px;
     }
 
     .footer a {
-      color: #7dd3fc;
+      color: #f3d98b;
       text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer a:hover {
+      color: #ffffff;
+      text-decoration: underline;
     }
   </style>
 </head>
 
 <body>
-  <canvas id="fireworks"></canvas>
+  <canvas id="spirit-canvas"></canvas>
+
   <div class="scene">
     <div class="card">
-      <div class="icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+      <div class="seal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"
           stroke-linejoin="round" aria-hidden="true">
           <polyline points="20 6 9 17 4 12"></polyline>
         </svg>
       </div>
-      <h1>Xác thực thành công</h1>
-      <p>Email của bạn đã được xác thực thành công. Bạn có thể quay lại ứng dụng <strong>smarthome TCP</strong> để tiếp
-        tục sử dụng.</p>
-      <div class="status" id="status">Đang xử lý xác thực...</div>
+
+      <div class="subtitle">Tàng Kinh Các · Lệnh Bài Thông Hành</div>
+      <h1>Danh Tính Đã Thông</h1>
+      <p>
+        Thư tín của đạo hữu đã được kiểm chứng và đóng ấn tại <strong>Tàng Kinh Các</strong>.
+        Môn hộ đã mở, mời đạo hữu hồi môn để tiếp tục tham ngộ điển tịch.
+      </p>
+
+      <div class="status" id="status">Đang kiểm chứng lệnh bài...</div>
+
       <div>
         <button id="btnReturnApp" class="btn-return" onclick="returnToApp()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
             stroke-linejoin="round">
             <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
             <polyline points="10 17 15 12 10 7"></polyline>
             <line x1="15" y1="12" x2="3" y2="12"></line>
           </svg>
-          <span>Quay lại Đăng nhập Ứng dụng</span>
+          <span>Hồi Môn Đăng Nhập</span>
         </button>
       </div>
-      <p class="note">Nếu bạn không thực hiện yêu cầu này, vui lòng liên hệ hỗ trợ ngay.</p>
+
+      <div class="divider"></div>
+
+      <p class="note">
+        Nếu đạo hữu không gửi yêu cầu này, xin lập tức truyền tin cho hộ pháp xử lý.
+      </p>
+
       <div class="footer">
-        © 2026 smarthome TCP · Nguyễn Công Quang<br />
-        <a href="https://www.facebook.com/poopooi01">Facebook</a> · <a href="mailto:wtvvvnjk@gmail.com">Email</a>· <a
-          href="https://github.com/Cong-Quang">Github</a>
+        © 2026 Tàng Kinh Các · Nguyễn Công Quang<br />
+        <a href="https://www.facebook.com/poopooi01" target="_blank" rel="noopener">Facebook</a> ·
+        <a href="mailto:wtvvvnjk@gmail.com">Bồ Câu Đưa Thư</a> ·
+        <a href="https://github.com/Cong-Quang" target="_blank" rel="noopener">Github</a>
       </div>
     </div>
   </div>
@@ -239,9 +311,9 @@
 
     function notifyDesktopApp(token) {
       var query = token ? ('?token=' + encodeURIComponent(token)) : '';
-      // 1. Fetch với CORS & Private Network Access
-      fetch('http://localhost:3000/switch-to-login' + query, { method: 'GET', mode: 'cors' }).catch(function () { });
-      // 2. Ping ẩn bằng thẻ ảnh để đảm bảo không bị chặn bởi bảo mật Private Network/CORS
+      // 1. Gửi tín hiệu trực tiếp qua Fetch (CORS)
+      fetch('http://localhost:3000/switch-to-login' + query, { method: 'GET', mode: 'cors' }).catch(function () {});
+      // 2. Ping dự phòng qua thẻ Image để tránh rào cản Private Network/CORS
       var img = new Image();
       img.src = 'http://localhost:3000/?action=login' + (token ? ('&token=' + encodeURIComponent(token)) : '') + '&_t=' + Date.now();
     }
@@ -252,7 +324,7 @@
       var token = getAuthToken();
 
       if (btn) {
-        btn.innerHTML = '<span>⏳ Đang chuyển về ứng dụng...</span>';
+        btn.innerHTML = '<span>Đang truyền tín hiệu hồi môn...</span>';
         btn.style.opacity = '0.85';
       }
 
@@ -260,56 +332,56 @@
 
       setTimeout(function () {
         if (btn) {
-          btn.innerHTML = '<span>✅ Đã chuyển về App SmartHome!</span>';
-          btn.style.background = 'linear-gradient(135deg, #10b981 0%, #059669 100%)';
+          btn.innerHTML = '<span>Đã Kích Hoạt Tàng Kinh Các</span>';
+          btn.style.background = 'linear-gradient(135deg, #0f766e 0%, #065f46 100%)';
+          btn.style.borderColor = '#6ee7b7';
           btn.style.opacity = '1';
         }
         if (status) {
-          status.textContent = '🎉 Ứng dụng SmartHome TCP trên máy tính đã được kích hoạt và chuyển sang tab Đăng nhập!';
-          status.style.background = 'rgba(34, 197, 94, 0.25)';
-          status.style.borderColor = 'rgba(34, 197, 94, 0.6)';
-          status.style.color = '#bbf7d0';
+          status.textContent = 'Ứng dụng Tàng Kinh Các trên máy tính đã được đánh thức và mở trang Đăng nhập.';
+          status.style.background = 'rgba(16, 185, 129, 0.2)';
+          status.style.borderColor = 'rgba(110, 231, 183, 0.55)';
+          status.style.color = '#d1fae5';
         }
       }, 500);
 
-      // Thử focus hoặc mở protocol / window nếu được phép
       setTimeout(function () {
         if (btn) {
-          btn.innerHTML = '<span>Quay lại Đăng nhập Ứng dụng</span>';
-          btn.style.background = 'linear-gradient(135deg, #1e6bff 0%, #2563eb 100%)';
+          btn.innerHTML = '<span>Hồi Môn Đăng Nhập</span>';
+          btn.style.background = 'linear-gradient(135deg, #991b1b 0%, #7f1d1d 100%)';
+          btn.style.borderColor = 'rgba(212, 175, 55, 0.65)';
         }
       }, 4000);
     }
 
-    (function () {
+    (function initStatus() {
       var status = document.getElementById('status');
       var hash = window.location.hash ? window.location.hash.substring(1) : '';
       var search = window.location.search ? window.location.search.substring(1) : '';
       var params = new URLSearchParams(hash || search);
       var type = params.get('type');
       var token = params.get('access_token') || params.get('token');
-      if (token || type === 'signup' || type === 'email_change' || type === 'recovery') {
-        status.textContent = 'Xác thực email thành công. Bạn có thể nhấn nút bên dưới để quay lại ứng dụng.';
-        status.style.background = 'rgba(34, 197, 94, 0.18)';
-        status.style.borderColor = 'rgba(34, 197, 94, 0.5)';
-        status.style.color = '#bbf7d0';
 
-        // Tự động thông báo ngay tới Desktop App nếu mở trên cùng máy tính
+      if (token || type === 'signup' || type === 'email_change' || type === 'recovery') {
+        status.textContent = 'Ấn ký hợp lệ. Mời đạo hữu nhấn nút bên dưới để quay lại Tàng Kinh Các.';
+        status.style.background = 'rgba(16, 185, 129, 0.14)';
+        status.style.borderColor = 'rgba(110, 231, 183, 0.45)';
+        status.style.color = '#a7f3d0';
         notifyDesktopApp(token);
       } else {
-        status.textContent = 'Trang xác thực thành công của smarthome TCP.';
-        status.style.background = 'rgba(59, 130, 246, 0.18)';
-        status.style.borderColor = 'rgba(59, 130, 246, 0.5)';
-        status.style.color = '#bfdbfe';
+        status.textContent = 'Đây là cổng xác thực lệnh bài của Tàng Kinh Các.';
+        status.style.background = 'rgba(212, 175, 55, 0.12)';
+        status.style.borderColor = 'rgba(212, 175, 55, 0.45)';
+        status.style.color = '#f3d98b';
       }
     })();
 
-    // Fireworks background
-    (function () {
-      var canvas = document.getElementById('fireworks');
+    // Hiệu ứng nền: Kim quang & đom đóm linh khí
+    (function initSpiritCanvas() {
+      var canvas = document.getElementById('spirit-canvas');
       var ctx = canvas.getContext('2d');
-      var particles = [];
-      var rockets = [];
+      var wisps = [];
+      var count = 55;
 
       function resize() {
         canvas.width = window.innerWidth;
@@ -318,90 +390,58 @@
       resize();
       window.addEventListener('resize', resize);
 
-      function random(min, max) { return Math.random() * (max - min) + min; }
-
-      function launch() {
-        rockets.push({
-          x: random(canvas.width * 0.2, canvas.width * 0.8),
-          y: canvas.height,
-          vx: random(-1.5, 1.5),
-          vy: random(-14, -10),
-          targetY: random(canvas.height * 0.2, canvas.height * 0.5),
-          color: 'hsl(' + Math.floor(random(0, 360)) + ', 100%, 60%)',
-          exploded: false
-        });
+      function random(min, max) {
+        return Math.random() * (max - min) + min;
       }
 
-      function explode(x, y, color) {
-        var count = Math.floor(random(60, 100));
-        for (var i = 0; i < count; i++) {
-          var angle = (Math.PI * 2 * i) / count + random(-0.1, 0.1);
-          var speed = random(1, 6);
-          particles.push({
-            x: x,
-            y: y,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            alpha: 1,
-            decay: random(0.012, 0.022),
-            color: color,
-            gravity: 0.06,
-            size: random(1.5, 3)
-          });
-        }
+      function createWisp(startFromBottom) {
+        var isJade = Math.random() > 0.72;
+        return {
+          x: random(0, canvas.width),
+          y: startFromBottom ? canvas.height + random(10, 80) : random(0, canvas.height),
+          r: random(1.2, 3.4),
+          vx: random(-0.35, 0.35),
+          vy: random(-0.85, -0.25),
+          alpha: random(0.25, 0.85),
+          pulseSpeed: random(0.01, 0.03),
+          phase: random(0, Math.PI * 2),
+          color: isJade ? '110, 231, 183' : '212, 175, 55'
+        };
       }
 
-      function update() {
-        ctx.fillStyle = 'rgba(2, 6, 23, 0.18)';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      for (var i = 0; i < count; i++) {
+        wisps.push(createWisp(false));
+      }
 
-        // rockets
-        for (var i = rockets.length - 1; i >= 0; i--) {
-          var r = rockets[i];
-          r.x += r.vx;
-          r.y += r.vy;
-          r.vy += 0.15;
-          // trail
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (var i = 0; i < wisps.length; i++) {
+          var w = wisps[i];
+          w.x += w.vx + Math.sin(w.phase) * 0.15;
+          w.y += w.vy;
+          w.phase += w.pulseSpeed;
+
+          var currentAlpha = w.alpha * (0.6 + 0.4 * Math.sin(w.phase));
+
+          var gradient = ctx.createRadialGradient(w.x, w.y, 0, w.x, w.y, w.r * 4);
+          gradient.addColorStop(0, 'rgba(' + w.color + ', ' + currentAlpha + ')');
+          gradient.addColorStop(1, 'rgba(' + w.color + ', 0)');
+
           ctx.beginPath();
-          ctx.arc(r.x, r.y, 2.5, 0, Math.PI * 2);
-          ctx.fillStyle = r.color;
+          ctx.arc(w.x, w.y, w.r * 4, 0, Math.PI * 2);
+          ctx.fillStyle = gradient;
           ctx.fill();
-          if (r.y <= r.targetY || r.vy >= 0) {
-            explode(r.x, r.y, r.color);
-            rockets.splice(i, 1);
+
+          if (w.y < -20 || w.x < -20 || w.x > canvas.width + 20) {
+            wisps[i] = createWisp(true);
           }
         }
 
-        // particles
-        for (var j = particles.length - 1; j >= 0; j--) {
-          var p = particles[j];
-          p.vx *= 0.98;
-          p.vy += p.gravity;
-          p.x += p.vx;
-          p.y += p.vy;
-          p.alpha -= p.decay;
-          if (p.alpha <= 0) {
-            particles.splice(j, 1);
-            continue;
-          }
-          ctx.globalAlpha = p.alpha;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ctx.fillStyle = p.color;
-          ctx.fill();
-        }
-        ctx.globalAlpha = 1;
-
-        if (Math.random() < 0.04) launch();
+        requestAnimationFrame(draw);
       }
 
-      function loop() {
-        update();
-        requestAnimationFrame(loop);
-      }
-      // initial bursts
-      for (var k = 0; k < 3; k++) setTimeout(launch, k * 400);
-      loop();
+      draw();
     })();
   </script>
 </body>
